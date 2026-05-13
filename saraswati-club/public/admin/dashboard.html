@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Bagdevi Sangha Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700&family=Hind+Siliguri:wght@400;500;600;700&family=Yatra+One&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+</head>
+<body class="admin">
+
+  <!-- ░░░ SIDEBAR ░░░ -->
+  <aside class="admin-side">
+    <a href="/" class="admin-side__brand">
+      <svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 30 C 12 24, 8 18, 10 12 C 14 16, 18 20, 20 28"/>
+          <path d="M20 30 C 28 24, 32 18, 30 12 C 26 16, 22 20, 20 28"/>
+          <path d="M20 30 C 14 22, 14 14, 20 8 C 26 14, 26 22, 20 30"/>
+        </g>
+      </svg>
+      <div>
+        <div class="admin-side__bn">বাগ্‌দেবী</div>
+        <div class="admin-side__en">Admin</div>
+      </div>
+    </a>
+
+    <nav class="admin-side__nav">
+      <a href="#overview" class="admin-side__link is-active" data-view="overview">
+        <span class="admin-side__dot"></span>Overview
+      </a>
+      <a href="#registrations" class="admin-side__link" data-view="registrations">
+        <span class="admin-side__dot"></span>Registrations
+      </a>
+      <a href="#donations" class="admin-side__link" data-view="donations">
+        <span class="admin-side__dot"></span>Donations
+      </a>
+      <a href="#gallery" class="admin-side__link" data-view="gallery">
+        <span class="admin-side__dot"></span>Gallery
+      </a>
+      <a href="#sponsors" class="admin-side__link" data-view="sponsors">
+        <span class="admin-side__dot"></span>Sponsors
+      </a>
+    </nav>
+
+    <div class="admin-side__foot">
+      <div class="admin-side__user">
+        <div class="admin-side__avatar" id="userAvatar">A</div>
+        <div>
+          <div class="admin-side__name" id="userName">admin</div>
+          <div class="admin-side__role">Administrator</div>
+        </div>
+      </div>
+      <button class="admin-side__logout" id="logoutBtn">Sign out →</button>
+    </div>
+  </aside>
+
+  <!-- ░░░ MAIN ░░░ -->
+  <main class="admin-main">
+
+    <!-- ── Overview ── -->
+    <section class="admin-view is-active" id="view-overview">
+      <header class="admin-view__head">
+        <div>
+          <span class="admin-view__eyebrow">Dashboard</span>
+          <h1 class="admin-view__title">Welcome back</h1>
+        </div>
+        <span class="admin-view__date" id="todayDate"></span>
+      </header>
+
+      <div class="admin-stats" id="adminStats">
+        <!-- populated by JS -->
+      </div>
+
+      <div class="admin-grid-2">
+        <div class="admin-panel">
+          <header class="admin-panel__head">
+            <h3>Recent registrations</h3>
+            <a href="#registrations" class="admin-panel__link" data-view="registrations">View all →</a>
+          </header>
+          <div class="admin-panel__body" id="recentRegs">
+            <div class="admin-empty">Loading…</div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <header class="admin-panel__head">
+            <h3>Recent donations</h3>
+            <a href="#donations" class="admin-panel__link" data-view="donations">View all →</a>
+          </header>
+          <div class="admin-panel__body" id="recentDons">
+            <div class="admin-empty">Loading…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-grid-2">
+        <div class="admin-panel">
+          <header class="admin-panel__head">
+            <h3>Registrations by event</h3>
+          </header>
+          <div class="admin-panel__body" id="regsByEvent">
+            <div class="admin-empty">Loading…</div>
+          </div>
+        </div>
+
+        <div class="admin-panel">
+          <header class="admin-panel__head">
+            <h3>Top donors</h3>
+          </header>
+          <div class="admin-panel__body" id="topDonors">
+            <div class="admin-empty">Loading…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Registrations ── -->
+    <section class="admin-view" id="view-registrations">
+      <header class="admin-view__head">
+        <div>
+          <span class="admin-view__eyebrow">Event registrations</span>
+          <h1 class="admin-view__title">All sign-ups</h1>
+        </div>
+        <div class="admin-view__tools">
+          <input type="text" class="admin-search" id="regSearch" placeholder="Search name, email, event…" />
+        </div>
+      </header>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="regsTable">
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Phone</th><th>Event</th><th>Registered</th><th></th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="admin-empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Donations ── -->
+    <section class="admin-view" id="view-donations">
+      <header class="admin-view__head">
+        <div>
+          <span class="admin-view__eyebrow">Contributions</span>
+          <h1 class="admin-view__title">All donations</h1>
+        </div>
+        <div class="admin-view__tools">
+          <input type="text" class="admin-search" id="donSearch" placeholder="Search name, email, receipt…" />
+        </div>
+      </header>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="donsTable">
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Amount</th><th>Tier</th><th>Receipt</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody><tr><td colspan="6" class="admin-empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Gallery ── -->
+    <section class="admin-view" id="view-gallery">
+      <header class="admin-view__head">
+        <div>
+          <span class="admin-view__eyebrow">Media library</span>
+          <h1 class="admin-view__title">Gallery management</h1>
+        </div>
+      </header>
+
+      <div class="admin-panel admin-panel--padded">
+        <h3 class="admin-upload__title">Upload a new photo</h3>
+        <form class="admin-upload" id="uploadForm">
+          <div class="admin-upload__drop" id="uploadDrop">
+            <input type="file" name="photo" id="uploadInput" accept="image/jpeg,image/png,image/webp,image/gif" required hidden />
+            <div class="admin-upload__placeholder" id="uploadPlaceholder">
+              <svg viewBox="0 0 48 48" width="40" height="40">
+                <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="10" width="36" height="28" rx="3"/>
+                  <circle cx="16" cy="20" r="3"/>
+                  <path d="M6 32 L18 22 L26 28 L42 14"/>
+                </g>
+              </svg>
+              <strong>Click or drag &amp; drop</strong>
+              <span>JPG, PNG, WebP, GIF · up to 8MB</span>
+            </div>
+            <img class="admin-upload__preview" id="uploadPreview" alt="" />
+          </div>
+
+          <div class="admin-upload__fields">
+            <label class="form__field">
+              <span>Title</span>
+              <input type="text" name="title" placeholder="Pushpanjali Morning 2025" required />
+            </label>
+            <label class="form__field">
+              <span>Category</span>
+              <select name="category">
+                <option>Cultural</option>
+                <option>Sports</option>
+                <option>Rituals</option>
+                <option>Idol</option>
+                <option>Art</option>
+                <option>Community</option>
+              </select>
+            </label>
+            <label class="form__field">
+              <span>Year</span>
+              <input type="number" name="year" value="2026" min="1987" max="2099" />
+            </label>
+            <button type="submit" class="btn btn--primary" id="uploadSubmit" disabled>
+              Upload photo
+            </button>
+          </div>
+
+          <div class="form__feedback" id="uploadFeedback" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <h3 class="admin-section-title">All photos</h3>
+      <div class="admin-gallery" id="adminGallery">
+        <div class="admin-empty">Loading…</div>
+      </div>
+    </section>
+
+    <!-- ── Sponsors ── -->
+    <section class="admin-view" id="view-sponsors">
+      <header class="admin-view__head">
+        <div>
+          <span class="admin-view__eyebrow">Patrons</span>
+          <h1 class="admin-view__title">Sponsor management</h1>
+        </div>
+      </header>
+
+      <div class="admin-panel admin-panel--padded">
+        <h3 class="admin-upload__title">Add a sponsor</h3>
+        <form class="admin-sponsor-form" id="sponsorForm">
+          <div class="admin-sponsor-form__grid">
+            <label class="form__field">
+              <span>Name</span>
+              <input type="text" name="name" required placeholder="Tagore Foundation" />
+            </label>
+            <label class="form__field">
+              <span>Tier</span>
+              <select name="tier" required>
+                <option>Patron</option>
+                <option>Gold</option>
+                <option>Silver</option>
+                <option>Friend</option>
+              </select>
+            </label>
+            <label class="form__field">
+              <span>Category</span>
+              <input type="text" name="category" placeholder="Local business" />
+            </label>
+            <label class="form__field">
+              <span>Monogram (1-3 letters)</span>
+              <input type="text" name="logoText" maxlength="3" placeholder="TF" />
+            </label>
+            <label class="form__field">
+              <span>Accent colour</span>
+              <input type="color" name="color" value="#B8312F" />
+            </label>
+            <label class="form__field">
+              <span>Bio (optional)</span>
+              <input type="text" name="bio" placeholder="Short description" />
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary">Add sponsor</button>
+          <div class="form__feedback" id="sponsorFeedback" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <h3 class="admin-section-title">Current sponsors</h3>
+      <div class="admin-sponsors-grid" id="adminSponsors">
+        <div class="admin-empty">Loading…</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

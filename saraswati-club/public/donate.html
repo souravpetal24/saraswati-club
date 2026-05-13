@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate · Bagdevi Sangha</title>
+  <meta name="description" content="Support Bagdevi Sangha's Saraswati Puja with a donation. Every rupee helps keep the festival alive for the next generation." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Hind+Siliguri:wght@300;400;500;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/donate.css" />
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+</head>
+<body class="donate-page">
+
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- ░░░ NAVIGATION ░░░ -->
+  <header class="nav is-scrolled">
+    <div class="nav__container">
+      <a href="/" class="nav__brand">
+        <svg viewBox="0 0 40 40" class="nav__lotus" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 30 C 12 24, 8 18, 10 12 C 14 16, 18 20, 20 28"/>
+            <path d="M20 30 C 28 24, 32 18, 30 12 C 26 16, 22 20, 20 28"/>
+            <path d="M20 30 C 14 22, 14 14, 20 8 C 26 14, 26 22, 20 30"/>
+            <path d="M20 30 C 10 28, 6 24, 6 20 C 12 22, 18 26, 20 30"/>
+            <path d="M20 30 C 30 28, 34 24, 34 20 C 28 22, 22 26, 20 30"/>
+          </g>
+        </svg>
+        <div class="nav__brand-text">
+          <span class="nav__brand-bn">বাগ্‌দেবী</span>
+          <span class="nav__brand-en">Bagdevi Sangha</span>
+        </div>
+      </a>
+      <nav class="nav__menu">
+        <a href="/" class="nav__link">Home</a>
+        <a href="/#events" class="nav__link">Events</a>
+        <a href="/#sponsors" class="nav__link">Sponsors</a>
+        <a href="/#register" class="nav__link nav__cta">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ░░░ DONATE HERO ░░░ -->
+  <section class="donate-hero">
+    <div class="donate-hero__bg" aria-hidden="true">
+      <div class="donate-hero__circle donate-hero__circle--1"></div>
+      <div class="donate-hero__circle donate-hero__circle--2"></div>
+      <div class="donate-hero__circle donate-hero__circle--3"></div>
+    </div>
+
+    <div class="donate-hero__content">
+      <span class="donate-hero__eyebrow">দান · Daan</span>
+      <h1 class="donate-hero__title">
+        <span class="donate-hero__bn">আপনার দান, <br/>আমাদের সাহস</span>
+        <span class="donate-hero__en">Your gift, <em>our courage</em></span>
+      </h1>
+      <p class="donate-hero__lead">
+        Every diya, every garland, every sweet handed out to a child —
+        is made possible by neighbours like you. The festival belongs to whoever cares for it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ░░░ DONATION FORM ░░░ -->
+  <section class="donate-section">
+    <div class="donate-container">
+
+      <aside class="donate-side">
+        <h2 class="donate-side__title">Where your money goes</h2>
+        <ul class="donate-side__list">
+          <li>
+            <span class="donate-side__pct">42%</span>
+            <div>
+              <strong>The Pandal</strong>
+              <p>Bamboo, cloth, lighting, artisans — the cathedral we rebuild each year.</p>
+            </div>
+          </li>
+          <li>
+            <span class="donate-side__pct">23%</span>
+            <div>
+              <strong>Cultural Programs</strong>
+              <p>Artist fees, sound, stage, prizes for our competitions.</p>
+            </div>
+          </li>
+          <li>
+            <span class="donate-side__pct">18%</span>
+            <div>
+              <strong>Bhog & Prasad</strong>
+              <p>Khichuri for 2,000 people. No one leaves hungry.</p>
+            </div>
+          </li>
+          <li>
+            <span class="donate-side__pct">12%</span>
+            <div>
+              <strong>Sports Events</strong>
+              <p>Cricket kits, chess sets, kabaddi mats, trophies.</p>
+            </div>
+          </li>
+          <li>
+            <span class="donate-side__pct">5%</span>
+            <div>
+              <strong>Permits & Admin</strong>
+              <p>The boring necessary bits, kept transparent.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="donate-side__seal">
+          <div class="donate-side__seal-icon">৳</div>
+          <div>
+            <strong>80G eligible</strong>
+            <span>All donations qualify for tax exemption under Section 80G.</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="donate-main">
+        <div class="donate-tiers" id="donateTiers">
+          <button type="button" class="donate-tier" data-amount="501">
+            <span class="donate-tier__bn">শুভ</span>
+            <span class="donate-tier__amount">₹501</span>
+            <span class="donate-tier__label">Supporter</span>
+          </button>
+          <button type="button" class="donate-tier" data-amount="1001">
+            <span class="donate-tier__bn">বন্ধু</span>
+            <span class="donate-tier__amount">₹1,001</span>
+            <span class="donate-tier__label">Friend</span>
+          </button>
+          <button type="button" class="donate-tier is-popular" data-amount="2501">
+            <span class="donate-tier__badge">Most chosen</span>
+            <span class="donate-tier__bn">দাতা</span>
+            <span class="donate-tier__amount">₹2,501</span>
+            <span class="donate-tier__label">Benefactor</span>
+          </button>
+          <button type="button" class="donate-tier" data-amount="5001">
+            <span class="donate-tier__bn">পৃষ্ঠপোষক</span>
+            <span class="donate-tier__amount">₹5,001</span>
+            <span class="donate-tier__label">Patron</span>
+          </button>
+          <button type="button" class="donate-tier" data-amount="11001">
+            <span class="donate-tier__bn">মুখ্য</span>
+            <span class="donate-tier__amount">₹11,001</span>
+            <span class="donate-tier__label">Maecenas</span>
+          </button>
+          <button type="button" class="donate-tier donate-tier--custom" data-amount="custom">
+            <span class="donate-tier__bn">যেমন</span>
+            <span class="donate-tier__amount">Custom</span>
+            <span class="donate-tier__label">Your choice</span>
+          </button>
+        </div>
+
+        <form class="donate-form" id="donateForm">
+          <div class="donate-form__amount" id="donateAmountWrap" style="display:none">
+            <label class="form__field">
+              <span>Enter amount (₹)</span>
+              <input type="number" name="customAmount" id="customAmount" min="1" placeholder="e.g. 1500" />
+            </label>
+          </div>
+
+          <div class="form__row form__row--two">
+            <label class="form__field">
+              <span>Your name</span>
+              <input type="text" name="name" required placeholder="Subhra Banerjee" />
+            </label>
+            <label class="form__field">
+              <span>Email</span>
+              <input type="email" name="email" required placeholder="subhra@example.com" />
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="form__field">
+              <span>Phone <em>(optional)</em></span>
+              <input type="tel" name="phone" placeholder="98300 00000" />
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label class="form__field">
+              <span>Message <em>(optional)</em></span>
+              <textarea name="message" rows="3" placeholder="In memory of someone, a blessing, anything you'd like to say…"></textarea>
+            </label>
+          </div>
+
+          <label class="donate-anon">
+            <input type="checkbox" name="anonymous" />
+            <span class="donate-anon__box"></span>
+            <span class="donate-anon__text">Keep my donation anonymous (won't appear on the sponsor board)</span>
+          </label>
+
+          <div class="donate-summary" id="donateSummary">
+            <span>Total contribution</span>
+            <strong id="donateSummaryAmount">₹0</strong>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full donate-submit" id="donateSubmit" disabled>
+            <span>Contribute</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="form__feedback" id="donateFeedback" aria-live="polite"></div>
+
+          <p class="donate-note">
+            🔒 This is a demonstration form. In production it would securely route to Razorpay/Stripe.
+            Your data here is stored only in the demo database.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░ DONATION SUCCESS MODAL ░░░ -->
+  <div class="donate-modal" id="donateModal" aria-hidden="true">
+    <div class="donate-modal__backdrop"></div>
+    <div class="donate-modal__card">
+      <div class="donate-modal__ornament" aria-hidden="true">
+        <svg viewBox="0 0 80 80">
+          <g fill="none" stroke="currentColor" stroke-width="1.2">
+            <circle cx="40" cy="40" r="36" stroke-dasharray="2 4"/>
+            <circle cx="40" cy="40" r="26"/>
+            <circle cx="40" cy="40" r="14"/>
+            <path d="M40 4 L40 76 M4 40 L76 40 M14 14 L66 66 M14 66 L66 14"/>
+          </g>
+        </svg>
+      </div>
+      <div class="donate-modal__pranam">🙏</div>
+      <h3 class="donate-modal__title">Pranam</h3>
+      <p class="donate-modal__bn">আপনার দানে কৃতার্থ</p>
+      <p class="donate-modal__message" id="donateModalMessage"></p>
+      <div class="donate-modal__receipt">
+        <span>Receipt</span>
+        <strong id="donateModalReceipt"></strong>
+      </div>
+      <button class="btn btn--primary" id="donateModalClose">Close</button>
+    </div>
+  </div>
+
+  <!-- ░░░ FOOTER ░░░ -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__brand">
+        <svg viewBox="0 0 40 40" class="footer__lotus">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 30 C 12 24, 8 18, 10 12 C 14 16, 18 20, 20 28"/>
+            <path d="M20 30 C 28 24, 32 18, 30 12 C 26 16, 22 20, 20 28"/>
+            <path d="M20 30 C 14 22, 14 14, 20 8 C 26 14, 26 22, 20 30"/>
+          </g>
+        </svg>
+        <div>
+          <div class="footer__name">Bagdevi Sangha</div>
+          <div class="footer__since">Tollygunge · Since 1987</div>
+        </div>
+      </div>
+      <div class="footer__links">
+        <a href="/">Home</a>
+        <a href="/#events">Events</a>
+        <a href="/#members">Committee</a>
+        <a href="/#sponsors">Sponsors</a>
+        <a href="/donate">Donate</a>
+      </div>
+      <p class="footer__quote">
+        <em>"যা দেবী সর্বভূতেষু বিদ্যারূপেণ সংস্থিতা"</em><br/>
+        <span>— Salutations to her who dwells in all beings as the form of knowledge</span>
+      </p>
+      <div class="footer__bottom">
+        <span>© 2026 Bagdevi Sangha. Made with marigolds &amp; care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/donate.js"></script>
+</body>
+</html>
